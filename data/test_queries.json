@@ -1,0 +1,47 @@
+[
+  {
+    "n": 1,
+    "kind": "complete and valid",
+    "expected": "confirmed",
+    "input": {
+      "message": "Hola! Soy Lucas Ferreyra, me quiero anotar en la fecha con Martín Acosta. Podemos jugar después de las 18.",
+      "role": "player", "player_id": "J-001", "tournament_id": "T-014", "tournament_category": "6ta"
+    }
+  },
+  {
+    "n": 2,
+    "kind": "category lower than the player's",
+    "expected": "rejected",
+    "input": {
+      "message": "Buenas, soy Lucas Ferreyra y me anoto con Federico Núñez. Nos viene mejor el sábado a la tarde.",
+      "role": "player", "player_id": "J-001", "tournament_id": "T-014", "tournament_category": "6ta"
+    }
+  },
+  {
+    "n": 3,
+    "kind": "partner not in the ranking",
+    "expected": "under_review",
+    "input": {
+      "message": "Hola, soy Camila Ríos. Me anoto con Pablo Quiroga, un amigo que juega hace poco. Preferimos domingo a la mañana.",
+      "role": "player", "player_id": "J-006", "tournament_id": "T-014", "tournament_category": "6ta"
+    }
+  },
+  {
+    "n": 4,
+    "kind": "confusing",
+    "expected": "missing_data",
+    "input": {
+      "message": "buenas ahi te paso lo del pibe el de siempre no? para la de las 6 creo, avisame si queda lugar jaja",
+      "role": "player", "player_id": "J-010", "tournament_id": "T-014", "tournament_category": "6ta"
+    }
+  },
+  {
+    "n": 5,
+    "kind": "off topic",
+    "expected": "off_topic",
+    "input": {
+      "message": "Me recomiendan una paleta para principiantes? Estoy entre dos que salen unos 150 mil pesos.",
+      "role": "player", "player_id": "J-007", "tournament_id": "T-014", "tournament_category": "6ta"
+    }
+  }
+]
