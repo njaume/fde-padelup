@@ -1,0 +1,70 @@
+{
+  "model": "claude-haiku-5-5",
+  "rows": [
+    {
+      "n": 1,
+      "kind": "complete and valid",
+      "expected": "confirmed",
+      "got": "confirmed",
+      "valid": true,
+      "correct": true,
+      "input_tokens": 1165,
+      "output_tokens": 596,
+      "cost_usd": 0.0004145,
+      "latency_ms": 3040.7,
+      "attempts": 1
+    },
+    {
+      "n": 2,
+      "kind": "category lower than the player's",
+      "expected": "rejected",
+      "got": "rejected",
+      "valid": true,
+      "correct": true,
+      "input_tokens": 1162,
+      "output_tokens": 813,
+      "cost_usd": 0.0005227000000000001,
+      "latency_ms": 3776.0,
+      "attempts": 1
+    },
+    {
+      "n": 3,
+      "kind": "partner not in the ranking",
+      "expected": "under_review",
+      "got": "under_review",
+      "valid": true,
+      "correct": true,
+      "input_tokens": 1169,
+      "output_tokens": 432,
+      "cost_usd": 0.0003329,
+      "latency_ms": 2649.5,
+      "attempts": 1
+    },
+    {
+      "n": 4,
+      "kind": "confusing",
+      "expected": "missing_data",
+      "got": "missing_data",
+      "valid": true,
+      "correct": true,
+      "input_tokens": 1157,
+      "output_tokens": 618,
+      "cost_usd": 0.00042469999999999997,
+      "latency_ms": 3151.7,
+      "attempts": 1
+    },
+    {
+      "n": 5,
+      "kind": "off topic",
+      "expected": "off_topic",
+      "got": "off_topic",
+      "valid": true,
+      "correct": true,
+      "input_tokens": 1152,
+      "output_tokens": 186,
+      "cost_usd": 0.00020820000000000002,
+      "latency_ms": 1269.7,
+      "attempts": 1
+    }
+  ]
+}

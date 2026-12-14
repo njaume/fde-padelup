@@ -1,13 +1,18 @@
 """LLMRepository implementation using the Anthropic API."""
 
+import logging
+
 import anthropic
 
 from src.domain.errors import LLMError
 from src.domain.llm_response import LLMResponse
 
 
+log = logging.getLogger("llm")
+
+
 class AnthropicLLMRepository:
-    def __init__(self, api_key: str, model: str, max_tokens: int = 600, timeout: float = 30.0):
+    def __init__(self, api_key: str, model: str, max_tokens: int = 1500, timeout: float = 30.0):
         # max_retries=0: API errors reach the service as they are, and the service logs them.
         self._client = anthropic.Anthropic(api_key=api_key, timeout=timeout, max_retries=0)
         self._model = model
@@ -32,6 +37,9 @@ class AnthropicLLMRepository:
         except anthropic.APIStatusError as e:
             raise LLMError(f"api_{e.status_code}", str(e.message)) from e
 
+        if resp.stop_reason == "max_tokens":
+            log.warning("response cut off at max_tokens=%d (output is probably truncated)",
+                        self._max_tokens)
         text = "".join(b.text for b in resp.content if b.type == "text")
         return LLMResponse(
             text=text,
