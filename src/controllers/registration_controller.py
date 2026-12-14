@@ -31,7 +31,7 @@ class RegistrationController:
             log.warning("invalid input, fields: %s", [f["field"] for f in fields])
             return {"ok": False, "error": {"type": "invalid_input", "failed_fields": fields}}
 
-        return self._to_response(self._service.register(entry))
+        return self._to_response(self._service.register_tournament_team(entry))
 
     @staticmethod
     def _to_response(result: RegistrationResult) -> dict:

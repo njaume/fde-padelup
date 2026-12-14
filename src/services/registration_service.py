@@ -49,7 +49,7 @@ class RegistrationService:
         self._prompts = prompt_builder
         self._pricing = pricing
 
-    def register(self, entry: Input) -> RegistrationResult:
+    def register_tournament_team(self, entry: Input) -> RegistrationResult:
         system = self._prompts.build_system()
         messages = [{"role": "user",
                      "content": self._prompts.build_user(entry, self._ranking.list_players())}]
